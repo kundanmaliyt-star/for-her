@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For My Favourite Person ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap');
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;min-height:100vh;overflow:hidden;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;color:white;
+ font-family:Quicksand,sans-serif;
+ background:radial-gradient(ellipse at center,#642744,#260f27 65%,#100914);
+}
+
+#stars,.hearts{
+ position:fixed;inset:0;pointer-events:none;overflow:hidden;
+}
+
+.star{
+ position:absolute;width:3px;height:3px;
+ border-radius:50%;background:#fff0f7;
+ animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+ to{opacity:.1;transform:scale(.4)}
+}
+
+.heart{
+ position:absolute;bottom:-40px;
+ animation:rise linear forwards;
+}
+
+@keyframes rise{
+ to{transform:translateY(-115vh) rotate(35deg);opacity:0}
+}
+
+.screen{
+ width:min(90%,430px);
+ max-height:90vh;overflow-y:auto;
+ position:relative;z-index:2;
+ padding:30px 22px;
+ border:1px solid #ffffff25;
+ border-radius:28px;
+ background:linear-gradient(145deg,#ffffff17,#ffffff06);
+ backdrop-filter:blur(14px);
+ box-shadow:0 15px 65px #0007;
+}
+
+.hidden{display:none!important}
+
+h1{font-size:27px}
+
+.script{
+ font-family:'Great Vibes',cursive;
+ font-size:43px;color:#ffb4d0;
+}
+
+.sub{color:#f2d6e3;line-height:1.8;font-size:14px}
+
+button{
+ background:linear-gradient(120deg,#ff679c,#d93878);
+ color:white;border:0;border-radius:40px;
+ padding:15px 25px;font-weight:700;
+ font-size:15px;cursor:pointer;
+ box-shadow:0 5px 25px #e64d8860;
+}
+
+.glow{
+ font-size:60px;
+ filter:drop-shadow(0 0 15px #ff75a8);
+ animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+ 50%{transform:scale(1.12)}
+}
+
+/* Gift box */
+.gift{
+ width:125px;height:100px;
+ position:relative;margin:40px auto 35px;
+}
+
+.gift-body{
+ position:absolute;bottom:0;width:125px;height:75px;
+ background:linear-gradient(135deg,#ff82ad,#d62f70);
+ border-radius:5px 5px 12px 12px;
+}
+
+.gift-body:after{
+ content:"";position:absolute;left:49px;
+ width:26px;height:100%;background:#ffe0a8;
+}
+
+.gift-lid{
+ position:absolute;top:5px;left:-8px;
+ width:141px;height:23px;
+ border-radius:7px;background:#ffacc6;
+ z-index:2;transition:1s;
+}
+
+.gift-lid:after{
+ content:"";position:absolute;left:57px;
+ width:26px;height:100%;background:#fff0c6;
+}
+
+.bow{
+ position:absolute;top:-22px;left:45px;
+ width:38px;height:25px;
+ border:8px solid #ffacc6;
+ border-radius:50% 50% 0 50%;
+ transform:rotate(25deg);z-index:3;
+}
+
+.gift.open .gift-lid{
+ transform:translateY(-75px) rotate(-20deg);
+ opacity:0;
+}
+
+/* Photo animation */
+.photo-frame{
+ width:245px;height:300px;
+ margin:20px auto;
+ padding:7px;border-radius:48% 48% 22px 22px;
+ background:linear-gradient(135deg,#ffb5d0,#f45b98,#ffe1ed);
+ box-shadow:0 0 25px #ff75b5,0 0 65px #ed4e9b70;
+ animation:photoPop 1.2s cubic-bezier(.2,1.5,.5,1) both;
+}
+
+.photo-frame img{
+ width:100%;height:100%;object-fit:cover;
+ border-radius:48% 48% 18px 18px;
+}
+
+@keyframes photoPop{
+ from{opacity:0;transform:scale(.35) translateY(35px)}
+ to{opacity:1;transform:scale(1) translateY(0)}
+}
+
+#photoScreen{
+ transition:opacity 1.2s ease,transform 1.2s ease;
+}
+
+#photoScreen.fade-out{
+ opacity:0;transform:scale(.88);
+ pointer-events:none;
+}
+
+.photo-caption{
+ font-family:'Great Vibes',cursive;
+ font-size:36px;color:#ffb4d0;
+}
+
+.message{
+ font-size:14px;line-height:2;
+ color:#f8e7ef;margin:20px 0;
+}
+
+.message strong{color:#ffb2d0}
+
+.line{
+ height:1px;background:#ffffff25;margin:20px 0;
+}
+
+.final{
+ font-family:'Great Vibes',cursive;
+ font-size:42px;color:#ffb4d0;
+ animation:pulse 2s infinite;
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+<div class="hearts" id="hearts"></div>
+
+<!-- FIRST SCREEN -->
+<section class="screen" id="intro">
+ <div class="glow">♡</div>
+ <p class="sub">I made a little something for you...</p>
+ <h1 class="script">Hey, Beautiful!</h1>
+ <p class="sub">
+ Some days deserve to be remembered forever.<br>
+ And today is one of them. ❤️
+ </p>
+ <button onclick="show('giftScreen')">
+ A little surprise for you ✨
+ </button>
+</section>
+
+<!-- GIFT SCREEN -->
+<section class="screen hidden" id="giftScreen">
+ <p class="sub">I have something special...</p>
+ <h1 class="script">Just for you ❤️</h1>
+
+ <div class="gift" id="gift">
+  <div class="gift-lid"></div>
+  <div class="bow"></div>
+  <div class="gift-body"></div>
+ </div>
+
+ <p class="sub">Tap the gift to open it 🎁</p>
+ <button onclick="openGift()">Open My Gift 💗</button>
+</section>
+
+<!-- PHOTO SCREEN -->
+<section class="screen hidden" id="photoScreen">
+ <div class="glow">💗</div>
+ <h1 class="script">Someone Special...</h1>
+
+ <div class="photo-frame">
+  <img src="her-photo.jpg" alt="My favourite person">
+ </div>
+
+ <div class="photo-caption">My favourite smile ❤️</div>
+ <p class="sub">You make ordinary days feel magical. 🥹</p>
+</section>
+
+<!-- LOVE MESSAGE -->
+<section class="screen hidden" id="letterScreen">
+ <div class="glow">💗</div>
+ <h1 class="script">My Favourite Person</h1>
+ <div class="line"></div>
+
+ <div class="message">
+ Today feels like one of those days I wish I could pause and enjoy a little longer. ❤️
+ <br><br>
+ I don't know how to explain this feeling, but knowing that we're getting closer to being together forever makes me so happy.
+ <br><br>
+ Aaj ki smile thodi special hai, aur uski wajah tum ho. 🥹❤️
+ <br><br>
+ I just want to keep making you smile, keep loving you, and create a lifetime of beautiful memories together.
+ <br><br>
+ I hope this is the beginning of our happiest chapter.
+ </div>
+
+ <div class="line"></div>
+ <div class="final">Our Forever Starts Today</div>
+ <p style="color:#ffb4d0">Always yours ❤️</p>
+ <div style="font-size:30px">🦋 💕 🦋</div>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+
+function show(id){
+ ['intro','giftScreen','photoScreen','letterScreen']
+ .forEach(x=>$(x).classList.add('hidden'));
+
+ $(id).classList.remove('hidden');
+}
+
+function openGift(){
+ $('gift').classList.add('open');
+
+ for(let i=0;i<25;i++){
+  setTimeout(makeHeart,i*80);
+ }
+
+ setTimeout(()=>{
+  show('photoScreen');
+
+  setTimeout(()=>{
+   $('photoScreen').classList.add('fade-out');
+
+   setTimeout(()=>{
+    show('letterScreen');
+   },1200);
+
+  },3500);
+
+ },850);
+}
+
+function makeHeart(){
+ const h=document.createElement('div');
+ h.className='heart';
+ h.textContent=['❤️','💗','💕','✨','🦋']
+ [Math.floor(Math.random()*5)];
+
+ h.style.left=Math.random()*100+'%';
+ h.style.fontSize=(15+Math.random()*20)+'px';
+ h.style.animationDuration=(5+Math.random()*5)+'s';
+
+ $('hearts').appendChild(h);
+ setTimeout(()=>h.remove(),10000);
+}
+
+setInterval(makeHeart,500);
+
+for(let i=0;i<65;i++){
+ const s=document.createElement('div');
+ s.className='star';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.animationDelay=Math.random()*3+'s';
+ $('stars').appendChild(s);
+}
+</script>
+
+</body>
+</html>
